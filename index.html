@@ -4,19 +4,28 @@
 *{box-sizing:border-box}body{margin:0;color:#193d39;background:#f5f7f3;font:15px/1.55 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e1e8e2}.wrap{width:min(1180px,92%);margin:auto}.bar,.row,button,label,.actions{display:flex;align-items:center}.bar,.row{justify-content:space-between}.bar{height:76px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800}.logo{display:grid;place-items:center;width:40px;height:40px;background:#087768;color:white;border-radius:13px;transform:rotate(-6deg)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:27px;height:27px}button,label{font:inherit;color:inherit;justify-content:center;gap:8px;cursor:pointer;background:white;border:1px solid #dae3df;border-radius:10px;min-height:44px;font-weight:600;transition:background .15s}button:hover,label:hover{background:#edf8f3;border-color:#61aa98}button:focus-visible,label:focus-within{outline:3px solid #e6a341;outline-offset:2px}.plain{background:transparent;border:0;font-size:14px;padding:7px 10px;min-height:36px}.intro{margin:36px 0 26px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.6px}p,small,.muted{color:#647973}.intro p{margin-top:6px}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;padding-bottom:38px}section,aside,dialog{background:white;border:1px solid #dfe7e1;border-radius:20px;box-shadow:0 5px 16px #153d2a06;padding:24px}section{display:flex;flex-direction:column;min-width:0}h2{font-size:18px}section .row{margin-bottom:18px}.actions{gap:6px}.stage{background:#f1f5f1;border-radius:12px;position:relative;flex:1;display:grid;place-items:center;min-height:360px;overflow:hidden}.stage canvas{position:absolute;max-width:94%;max-height:92%;box-shadow:0 3px 12px #14362f26}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:#617770}.badge{background:#e2f4ed;color:#087361;padding:4px 12px;border-radius:20px;font-weight:bold}aside{display:flex;flex-direction:column;gap:22px}h3{font-size:15px;margin:0 0 11px}.drop{flex-direction:column;gap:4px;border:1.5px dashed #78b8a9;background:#f4fbf8;color:#067869;padding:17px 4px;position:relative}.drop svg{width:27px;height:27px}.drop small{font-size:12px;font-weight:400}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drag{outline:4px solid #42b699;outline-offset:-5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid button{font-size:15px}.paper{grid-template-columns:1fr 1fr}.grid [aria-pressed=true]{background:#e6f6f0;color:#007562;border:1.7px solid #078472;box-shadow:inset 0 0 0 .5px #078472}.print{background:#087969;color:white;border:none;min-height:51px;font-size:17px;width:100%}.print:hover{background:#005c51}.bottom{margin-top:auto}.note{text-align:center;font-size:12px;margin-top:10px;color:#758882}.line{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}.line input{accent-color:#087969;width:17px;height:17px;margin:0}.line label{border:none;min-height:22px;font-weight:400}.line label:hover{background:none}dialog{width:min(440px,92vw);color:inherit}dialog::backdrop{background:#15342e66}li{margin:14px 0}ol{padding-left:22px}#error{color:#bd3920;font-size:13px}#sheet{display:none}.stage:fullscreen{border-radius:0}.stage:fullscreen canvas{max-height:96%}#exit{display:none;position:absolute;right:12px;top:12px}.stage:fullscreen #exit{display:flex}
 @media(max-width:900px){main{grid-template-columns:1fr}.stage{min-height:0;aspect-ratio:1.4}.intro{margin:22px 0}h1{font-size:26px}section,aside{padding:16px}.bar{height:64px}.plain{padding:5px;font-size:13px}.wrap{width:94%}.foot{font-size:12px}.brand{font-size:19px}main{gap:16px}.intro p{font-size:14px}}
 @media print{body>header,body>.wrap,dialog{display:none!important}html,body{margin:0;background:white}#sheet{display:block;margin:auto;break-inside:avoid;print-color-adjust:exact}}
-@media(max-width:480px){.foot{flex-wrap:wrap;gap:6px}.brand{gap:6px;font-size:17px}.plain{gap:4px;font-size:12px}.logo{width:32px;height:32px}.grid button{font-size:13px;padding:3px}.actions{gap:0}h2{font-size:16px}}@media(max-width:360px){.foot{justify-content:center}.line{font-size:13px}.bar .plain svg{display:none}}</style><style id="page"></style></head>
+@media(max-width:480px){.foot{flex-wrap:wrap;gap:6px}.brand{gap:6px;font-size:17px}.plain{gap:4px;font-size:12px}.logo{width:32px;height:32px}.grid button{font-size:13px;padding:3px}.actions{gap:0}h2{font-size:16px}}@media(max-width:360px){.foot{justify-content:center}.line{font-size:13px}.bar .plain svg{display:none}}
+.styles{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.styles button{flex-direction:column;gap:3px;font-size:13px;padding:7px 0}
+.styles svg{width:26px;height:26px;stroke-width:1.5}
+#styleTitle{margin:16px 0 8px;display:flex;align-items:center;gap:12px}
+#hint{font-size:12px;font-weight:400;color:#647973}
+@media(max-width:550px){.styles{gap:4px}.styles button{font-size:clamp(10px,2.8vw,13px)}#styleTitle{display:block}#hint{display:block;margin-top:3px}}
+</style><style id="page"></style></head>
 <body>
 <header><div class="wrap bar"><div class="brand"><span class="logo" data-i="piece"></span>Puzzle Maker</div><button class="plain" id="help" data-i="help">Printing guide</button></div></header>
-<div class="wrap"><div class="intro"><h1>Make your own jigsaw puzzle</h1><p>Choose a photo and a piece count, then print and cut along the lines.</p></div>
+<div class="wrap"><div class="intro"><h1>Make your own jigsaw puzzle</h1><p>Choose a photo, cut style and number of pieces. Print and cut along the lines.</p></div>
 <main><section><div class="row"><h2>Preview</h2><div class="actions"><button class="plain" id="save" data-i="download">Download PNG</button><button class="plain" id="zoom" aria-label="Full-screen preview" title="Full-screen preview" data-i="zoom"></button></div></div>
 <div class="stage" id="stage"><canvas id="preview" aria-label="Preview of your photo with puzzle cut lines"></canvas><button id="exit">Exit full screen</button></div>
-<div class="foot"><span class="badge" id="count"></span><span id="size"></span></div></section>
+<div class="foot"><span class="badge" id="count"></span><span id="size"></span></div>
+<h3 id="styleTitle">Cut style <span id="hint" aria-live="polite"></span></h3>
+<div class="grid styles" id="styles" role="group" aria-label="Cut style"></div></section>
 <aside><div><h3>Your photo</h3><label class="drop" data-i="upload"><input type="file" id="file" accept="image/png,image/jpeg,image/webp"><span>Choose a photo or drop it here</span><small>JPG, PNG or WebP</small></label><div id="error" role="alert"></div></div>
 <div><h3>Number of pieces</h3><div class="grid" id="pieces"></div></div>
 <div><h3>Paper size</h3><div class="grid paper" id="paper"></div></div>
 <div class="line"><label><input type="checkbox" id="reference">Print the original photo on page 2</label></div>
 <div class="bottom"><button class="print" id="print" data-i="print">Print puzzle</button><p class="note">You can also save as PDF in the print dialog.</p></div></aside></main></div>
-<dialog id="guide"><div class="row"><h2>Printing guide</h2><button class="plain" id="close" aria-label="Close">✕</button></div><ol><li>Choose a photo and select the number of pieces. Your photo stays on your device.</li><li>Match the paper size to your printer. The page turns automatically to fit your photo.</li><li>Select “Print puzzle” and set the scale to 100% or actual size. Turn off headers and footers. Check the preview, then print or save as PDF.</li><li>Glue the printout to cardboard. Once dry, cut around the border and along the puzzle lines.</li></ol></dialog>
+<dialog id="guide"><div class="row"><h2>Printing guide</h2><button class="plain" id="close" aria-label="Close">✕</button></div><ol><li>Choose a photo, cut style and number of pieces. For hand cutting, try Easy Cut for gentle curves or Square for straight lines. Your photo stays on your device.</li><li>Match the paper size to your printer. The page turns automatically to fit your photo.</li><li>Select “Print puzzle” and set the scale to 100% or actual size. Turn off headers and footers. Check the preview, then print or save as PDF.</li><li>Glue the printout to cardboard. Once dry, cut around the border and along the puzzle lines.</li></ol></dialog>
 <div id="sheet"><canvas id="cut"></canvas><canvas id="ref"></canvas></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -64,7 +73,7 @@ function sample(){
  if(i%3===0){let color=['#fff9dc','#ffba29','#ff7045'][i%5%3];for(let j=0;j<5;j++)oval(color,x+a*Math.cos(j*1.257),y+a*Math.sin(j*1.257),a*.76);oval('#ffb634',x,y,a*.57)}}
  return c
 }
-let source=sample(),pieces=48,paper='A4',ticket=0
+let source=sample(),pieces=48,style="Classic",paper='A4',ticket=0
 function choices(id,values,value,change){
  for(let v of values){
  const btn=document.createElement('button');btn.textContent=v+(typeof v==='number'?' pieces':'');btn.setAttribute('aria-pressed',v===value)
@@ -73,16 +82,30 @@ function choices(id,values,value,change){
 }
 choices('pieces',[12,24,36,48,60,100],pieces,v=>pieces=v)
 choices('paper',['A4','Letter'],paper,v=>paper=v)
+const styles={
+ Classic:['M3 3h7a3 3 0 1 0 4 0h7v7a3 3 0 1 1 0 4v7h-7a3 3 0 1 0-4 0H3v-7a3 3 0 1 1 0-4Z','Interlocking tabs for a traditional puzzle.'],
+ 'Easy Cut':['M2 7C7 7 7 3 12 3S17 7 22 7M2 14C7 14 7 10 12 10S17 14 22 14M2 21C7 21 7 17 12 17S17 21 22 21','Gentle curves for easier cutting with scissors.'],
+ Square:['M3 3H21V21H3ZM12 3V21M3 12H21','Straight cuts. Tile proportions follow your photo.'],
+ Triangle:['M12 3 22 21H2ZM7 12H17L12 21Z','Diagonal cuts split each tile into two triangles.'],
+ Hexagon:['M12 2 21 7V17L12 22 3 17V7Z','Honeycomb pattern with flat outer edges.']
+}
+choices('styles',Object.keys(styles),style,v=>style=v)
+for(const btn of $('styles').children){
+ const icon=styles[btn.textContent][0]
+ btn.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>')
+}
 function render(){
  const ratio=source.width/source.height,wide=ratio>=1
  let [pw,ph]=paper==='A4'?[297,210]:[279.4,215.9]
  if(!wide)[pw,ph]=[ph,pw]
  const w=Math.min(pw-24,(ph-24)*ratio),h=w/ratio
- let cols=1,rows=pieces,best=Infinity
- for(let n=2;n<=pieces;n++){if(pieces%n)continue
- const score=Math.abs(Math.log(ratio*pieces/n/n))
- if(score<best-1e-6){cols=n;rows=pieces/n;best=score}}
- $('count').textContent=pieces+' pieces · '+cols+' × '+rows
+ const cells=style==='Triangle'?pieces/2:pieces
+ $('hint').textContent=styles[style][1]
+ let cols=1,rows=cells,best=Infinity
+ for(let n=1;n<=cells;n++){if(cells%n)continue
+ const score=Math.abs(Math.log(ratio*cells/n/n))
+ if(score<best-1e-6){cols=n;rows=cells/n;best=score}}
+ $('count').textContent=pieces+' pieces · '+(style==='Triangle'?'Triangle':cols+' × '+rows)
  $('size').textContent=(wide?'Landscape':'Portrait')+' · '+(w/10).toFixed(1)+' × '+(h/10).toFixed(1)+' cm'
  $('page').textContent='@page{size:'+paper+(wide?' landscape':' portrait')+';margin:12mm} @media print{#sheet canvas{display:block;width:'+w+'mm;height:'+h+'mm;margin:auto}#sheet #ref{'+($('reference').checked?'break-before:page':'display:none')+'}}'
  const cut=$('cut'),ref=$('ref')
@@ -96,13 +119,48 @@ function render(){
  function edge(x,y,a,b){
  const length=a?dx:dy,mid=length*(.43+(id*17%15)*.01),h=(.19+id%4*.01)*u*(Math.sin(++id*43)>0?1:-1)
  const p=(q,v=0)=>[x+a*q-b*v,y+b*q+a*v]
- ctx.moveTo(x,y);ctx.lineTo(...p(mid-.14*u))
+ ctx.moveTo(x,y)
+ if(style==='Easy Cut'){
+  ctx.bezierCurveTo(...p(length*.25),...p(length*.25,h*.65),...p(length*.5,h*.65))
+  ctx.bezierCurveTo(...p(length*.75,h*.65),...p(length*.75),...p(length))
+  return
+ }
+ if(style!=='Classic'){ctx.lineTo(...p(length));return}
+ ctx.lineTo(...p(mid-.14*u))
  ctx.bezierCurveTo(...p(mid+.03*u),...p(mid-.23*u,h),...p(mid,h))
  ctx.bezierCurveTo(...p(mid+.23*u,h),...p(mid-.03*u),...p(mid+.14*u))
  ctx.lineTo(...p(length))
  }
  ctx.beginPath()
- for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){if(i)edge(i*dx,j*dy,0,1);if(j)edge(i*dx,j*dy,1,0)}
+ if(style==='Hexagon'){
+  // Stagger neighboring columns and connect the shared vertices.
+  const offset=i=>i%2 ? .25 : -.25
+  for(let i=0;i<cols;i++){
+   for(let j=1;j<rows;j++){
+    const y=(j+offset(i))*dy
+    ctx.moveTo((i+(i?1/6:0))*dx,y)
+    ctx.lineTo((i+1-(i===cols-1?0:1/6))*dx,y)
+   }
+   if(!i)continue
+   const side=offset(i)>0?-1:1
+   ctx.moveTo(i*dx,0)
+   for(let j=1;j<rows;j++){
+    ctx.lineTo((i+side/6)*dx,(j-.25)*dy)
+    ctx.lineTo((i-side/6)*dx,(j+.25)*dy)
+   }
+   ctx.lineTo(i*dx,cut.height)
+  }
+ }else{
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   if(i)edge(i*dx,j*dy,0,1)
+   if(j)edge(i*dx,j*dy,1,0)
+   if(style==='Triangle'){
+    const flip=(i+j)%2
+    ctx.moveTo((i+flip)*dx,j*dy)
+    ctx.lineTo((i+1-flip)*dx,(j+1)*dy)
+   }
+  }
+ }
  ctx.rect(1,1,cut.width-2,cut.height-2)
  ctx.strokeStyle='#ffffffde';ctx.lineWidth=8;ctx.stroke()
  ctx.strokeStyle='#152c35';ctx.lineWidth=4.5;ctx.stroke()
