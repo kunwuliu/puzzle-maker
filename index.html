@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193d39;background:#f5f7f3;font:15px/1.55 system-ui,sans-serif}header{background:white;border-bottom:1px solid #e1e8e2}.wrap{width:min(1180px,92%);margin:auto}.bar,.row,button,label,.actions{display:flex;align-items:center}.bar,.row{justify-content:space-between}.bar{height:76px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800}.logo{display:grid;place-items:center;width:40px;height:40px;background:#087768;color:white;border-radius:13px;transform:rotate(-6deg)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:27px;height:27px}button,label{font:inherit;color:inherit;justify-content:center;gap:8px;cursor:pointer;background:white;border:1px solid #dae3df;border-radius:10px;min-height:44px;font-weight:600;transition:background .15s}button:hover,label:hover{background:#edf8f3;border-color:#61aa98}button:focus-visible,label:focus-within{outline:3px solid #e6a341;outline-offset:2px}.plain{background:transparent;border:0;font-size:14px;padding:7px 10px;min-height:36px}.intro{margin:36px 0 26px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-.6px}p,small,.muted{color:#647973}.intro p{margin-top:6px}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;padding-bottom:38px}section,aside,dialog{background:white;border:1px solid #dfe7e1;border-radius:20px;box-shadow:0 5px 16px #153d2a06;padding:24px}section{display:flex;flex-direction:column;min-width:0}h2{font-size:18px}section .row{margin-bottom:18px}.actions{gap:6px}.stage{background:#f1f5f1;border-radius:12px;position:relative;flex:1;display:grid;place-items:center;min-height:360px;overflow:hidden}.stage canvas{position:absolute;max-width:94%;max-height:92%;box-shadow:0 3px 12px #14362f26}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:#617770}.badge{background:#e2f4ed;color:#087361;padding:4px 12px;border-radius:20px;font-weight:bold}aside{display:flex;flex-direction:column;gap:22px}h3{font-size:15px;margin:0 0 11px}.drop{flex-direction:column;gap:4px;border:1.5px dashed #78b8a9;background:#f4fbf8;color:#067869;padding:17px 4px;position:relative}.drop svg{width:27px;height:27px}.drop small{font-size:12px;font-weight:400}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drag{outline:4px solid #42b699;outline-offset:-5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid button{font-size:15px}.paper{grid-template-columns:1fr 1fr}.grid [aria-pressed=true]{background:#e6f6f0;color:#007562;border:1.7px solid #078472;box-shadow:inset 0 0 0 .5px #078472}.print{background:#087969;color:white;border:none;min-height:51px;font-size:17px;width:100%}.print:hover{background:#005c51}.bottom{margin-top:auto}.note{text-align:center;font-size:12px;margin-top:10px;color:#758882}.line{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}.line input{accent-color:#087969;width:17px;height:17px;margin:0}.line label{border:none;min-height:22px;font-weight:400}.line label:hover{background:none}dialog{width:min(440px,92vw);color:inherit}dialog::backdrop{background:#15342e66}li{margin:14px 0}ol{padding-left:22px}#error{color:#bd3920;font-size:13px}#sheet{display:none}.stage:fullscreen{border-radius:0}.stage:fullscreen canvas{max-height:96%}#exit{display:none;position:absolute;right:12px;top:12px}.stage:fullscreen #exit{display:flex}
 @media(max-width:900px){main{grid-template-columns:1fr}.stage{min-height:0;aspect-ratio:1.4}.intro{margin:22px 0}h1{font-size:26px}section,aside{padding:16px}.bar{height:64px}.plain{padding:5px;font-size:13px}.wrap{width:94%}.foot{font-size:12px}.brand{font-size:19px}main{gap:16px}.intro p{font-size:14px}}
-@media print{body>header,body>.wrap,dialog{display:none!important}html,body{margin:0;background:white}#sheet{display:block;margin:auto;break-inside:avoid;print-color-adjust:exact}}
+@media print{body>header,body>.wrap,dialog{display:none!important}html,body{margin:0;background:white}#sheet{display:block;margin:auto;print-color-adjust:exact}}
 @media(max-width:480px){.foot{flex-wrap:wrap;gap:6px}.brand{gap:6px;font-size:17px}.plain{gap:4px;font-size:12px}.logo{width:32px;height:32px}.grid button{font-size:13px;padding:3px}.actions{gap:0}h2{font-size:16px}}@media(max-width:360px){.foot{justify-content:center}.line{font-size:13px}.bar .plain svg{display:none}}
 .styles{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .styles button{flex-direction:column;gap:3px;font-size:13px;padding:7px 0}
@@ -11,22 +11,40 @@
 #styleTitle{margin:16px 0 8px;display:flex;align-items:center;gap:12px}
 #hint{font-size:12px;font-weight:400;color:#647973}
 @media(max-width:550px){.styles{gap:4px}.styles button{font-size:clamp(10px,2.8vw,13px)}#styleTitle{display:block}#hint{display:block;margin-top:3px}}
+
+.gallery{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gallery button{flex-direction:column;padding:3px;gap:2px;font-size:12px;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;display:block}
+.gallery [aria-pressed=true]{border-width:1px;box-shadow:0 0 0 1px #078472}
+.gallery-title{margin:18px 0 8px}
+#assembly{font-size:13px;margin-top:8px}
+aside{gap:18px}
+@media(max-width:620px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{
+ #sheet>div{break-inside:avoid;text-align:center}
+ #sheet>div+div{break-before:page}
+ #sheet>div>div{font:10pt/8mm system-ui;color:#333;height:9mm}
+ #sheet canvas{display:block;margin:auto;outline:.12mm solid #aaa;outline-offset:-.12mm}
+}
 </style><style id="page"></style></head>
 <body>
 <header><div class="wrap bar"><div class="brand"><span class="logo" data-i="piece"></span>Puzzle Maker</div><button class="plain" id="help" data-i="help">Printing guide</button></div></header>
-<div class="wrap"><div class="intro"><h1>Make your own jigsaw puzzle</h1><p>Choose a photo, cut style and number of pieces. Print and cut along the lines.</p></div>
+<div class="wrap"><div class="intro"><h1>Make your own jigsaw puzzle</h1><p>Pick a picture or use your own. Print on one sheet or make a big puzzle with several sheets.</p></div>
 <main><section><div class="row"><h2>Preview</h2><div class="actions"><button class="plain" id="save" data-i="download">Download PNG</button><button class="plain" id="zoom" aria-label="Full-screen preview" title="Full-screen preview" data-i="zoom"></button></div></div>
 <div class="stage" id="stage"><canvas id="preview" aria-label="Preview of your photo with puzzle cut lines"></canvas><button id="exit">Exit full screen</button></div>
 <div class="foot"><span class="badge" id="count"></span><span id="size"></span></div>
+<h3 class="gallery-title">Free picture gallery</h3>
+<div class="grid gallery" id="gallery" role="group" aria-label="Free picture gallery"></div>
 <h3 id="styleTitle">Cut style <span id="hint" aria-live="polite"></span></h3>
 <div class="grid styles" id="styles" role="group" aria-label="Cut style"></div></section>
 <aside><div><h3>Your photo</h3><label class="drop" data-i="upload"><input type="file" id="file" accept="image/png,image/jpeg,image/webp"><span>Choose a photo or drop it here</span><small>JPG, PNG or WebP</small></label><div id="error" role="alert"></div></div>
 <div><h3>Number of pieces</h3><div class="grid" id="pieces"></div></div>
 <div><h3>Paper size</h3><div class="grid paper" id="paper"></div></div>
-<div class="line"><label><input type="checkbox" id="reference">Print the original photo on page 2</label></div>
+<div><h3>Puzzle sheets</h3><div class="grid" id="sheets" role="group" aria-label="Puzzle sheets"></div><p id="assembly" aria-live="polite"></p></div>
+<div class="line"><label><input type="checkbox" id="reference">Add a full picture on the last page</label></div>
 <div class="bottom"><button class="print" id="print" data-i="print">Print puzzle</button><p class="note">You can also save as PDF in the print dialog.</p></div></aside></main></div>
-<dialog id="guide"><div class="row"><h2>Printing guide</h2><button class="plain" id="close" aria-label="Close">✕</button></div><ol><li>Choose a photo, cut style and number of pieces. For hand cutting, try Easy Cut for gentle curves or Square for straight lines. Your photo stays on your device.</li><li>Match the paper size to your printer. The page turns automatically to fit your photo.</li><li>Select “Print puzzle” and set the scale to 100% or actual size. Turn off headers and footers. Check the preview, then print or save as PDF.</li><li>Glue the printout to cardboard. Once dry, cut around the border and along the puzzle lines.</li></ol></dialog>
-<div id="sheet"><canvas id="cut"></canvas><canvas id="ref"></canvas></div>
+<dialog id="guide"><div class="row"><h2>Printing guide</h2><button class="plain" id="close" aria-label="Close">✕</button></div><ol><li>Pick a free illustration or choose your own photo. Set the cut style and piece count. For hand cutting, try Easy Cut for gentle curves or Square for straight lines. Your photo stays on your device.</li><li>Match the paper size to your printer. Choose 1, 2 or 4 puzzle sheets. Paper orientation adjusts automatically. The optional reference picture always fits on one extra sheet.</li><li>Select “Print puzzle” and set the scale to 100% or actual size. Turn off headers and footers. Check the preview, then print or save as PDF.</li><li>For multiple sheets, note the positions before trimming the white margins. Match the picture edges and tape the seams on the back. Glue the assembled picture to cardboard. Once dry, cut around the border and along the puzzle lines.</li></ol></dialog>
+<div id="sheet"></div><div id="originals" hidden><canvas id="cut"></canvas><canvas id="ref"></canvas></div>
 <script>
 const $=id=>document.getElementById(id)
 const icons={piece:'M9 4H4v6a2.7 2.7 0 1 1 0 5v5h6a2.7 2.7 0 1 1 5 0h5v-6a2.7 2.7 0 1 0 0-5V4h-6a2.7 2.7 0 1 0-5 0Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1'}
@@ -73,14 +91,160 @@ function sample(){
  if(i%3===0){let color=['#fff9dc','#ffba29','#ff7045'][i%5%3];for(let j=0;j<5;j++)oval(color,x+a*Math.cos(j*1.257),y+a*Math.sin(j*1.257),a*.76);oval('#ffb634',x,y,a*.57)}}
  return c
 }
-let source=sample(),pieces=48,style="Classic",paper='A4',ticket=0
+// Original illustrations share a 400 × 300 viewBox. No remote images.
+function illustrations(){
+ const ink='#24334c',cream='#fff5d8',gold='#ffca48',pink='#ff8263'
+ const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+ const dot=(x,y,r,c,b=r)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+b+'" fill="'+c+'"/>'
+ const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>'
+ const line=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+ const eye=(x,y)=>dot(x,y,6,ink,8)+dot(x-2,y-3,2,'white')
+ const sky=dot(325,55,32,gold)+repeat(3,i=>{
+  const x=34+144*i,y=[72,34,108][i]
+  return dot(x,y,45,cream,9)+dot(x-10,y-10,15,cream)+dot(x+10,y-5,12,cream)
+ })
+ const hills=path('M0 147Q76 55 210 161T400 123V300H0','#469d85')+
+ path('M0 163Q80 212 240 154T400 141V300H0','#9fce56')+
+ path('M0 263Q100 204 230 251T400 209V300H0','#319965')
+ const flowers=repeat(29,i=>{
+  const x=i*157%405,y=255+i*37%45
+  return dot(x,y,5,[cream,gold,pink][i%3])+dot(x,y,2,'#ef6132')
+ })
+ const train=sky+hills+path('M0 209H400V237H0',ink)+repeat(18,i=>path('M'+i*24+' 214h15v18h-15','#aa6948'))+
+ line('M0 216H400','#bcd6d5',5)+repeat(5,i=>dot(117+i*30,76-9*i,11+i*2,'white'))+
+ path('M30 135H124V91H108V80H151V91H140V136H400V190H30',ink)+
+ path('M70 119H193V75H274V188H70','#087f83')+path('M44 178H296V194H44',pink)+
+ path('M181 63H286V79H181ZM304 119H400V188H304','#dd4833')+
+ path('M303 129H400V178H303M89 124H100V175H89M155 124H166V175H155',gold)+
+ path('M201 87H263V129H201M315 137H343V162H315M357 137H385V162H357',cream)+
+ path('M28 197L65 161V197Z','#ee4837')+
+ [90,145,231,334,389].map((x,i)=>{const y=i===2?181:194,r=216-y
+ return dot(x,y,r,ink)+dot(x,y,r-5,'#ee4933')+dot(x,y,r*.4,gold)}).join('')+
+ line('M90 194H145L231 181',cream,6)+flowers
+ const dino=sky+hills+dot(208,245,145,'#227e63',15)+
+ path('M109 184L127 140L149 162L171 122L192 150L215 110L241 145L250 95L285 139',pink)+
+ path('M113 167Q65 193 25 134Q37 219 134 223L138 249H176V220H222V249H262V193Q288 179 292 112H244Q234 169 194 147Q135 134 113 167','#146c69')+
+ dot(291,92,58,'#146c69',49)+dot(328,107,44,'#72c086',30)+eye(285,77)+dot(349,99,3,ink)+
+ line('M304 113Q317 129 338 116',ink,3)+dot(277,101,10,pink,5)+
+ repeat(5,i=>dot(115+i*28,177+Math.cos(i)*11,6+i%3*2,'#a8d96b'))+flowers
+ const whale=repeat(42,i=>dot(i*79%400,i*113%290,2+i%5,'#b6f4ec',2+i%5))+
+ path('M0 255Q90 204 213 266T400 218V300H0','#ffcf87')+
+ path('M307 160Q312 93 378 92Q372 134 337 154Q370 154 389 200Q338 207 307 177Q216 301 91 216Q18 164 81 101Q170 31 253 139Q279 179 307 160','#235893')+
+ path('M57 170Q139 237 290 192Q224 274 109 229Q68 212 57 170',cream)+
+ path('M182 169Q189 231 257 209Q233 165 182 169','#3177bc')+eye(112,144)+dot(128,164,13,pink,7)+
+ line('M61 161Q88 183 106 166',ink,3)+line('M158 68Q141 20 114 43M162 69Q174 15 202 38',cream,7)+
+ repeat(6,i=>{let x=20+i*70,y=i%2?257:55;return dot(x,y,15,gold,9)+path('M'+(x+10)+' '+y+'l14 -9v18Z',pink)+dot(x-7,y-1,2,ink)})
+ const space=repeat(78,i=>dot(i*67%400,i*i*7%300,1+i%3,cream))+
+ dot(86,86,43,'#ff8964')+line('M27 111L142 65',gold,10)+dot(351,259,62,'#857bea')+
+ dot(344,225,11,'#6755c5')+dot(311,270,16,'#6755c5')+
+ '<g transform="translate(206 147) rotate(35)">'+path('M-25 36Q-33 100 0 138Q40 87 25 36','#ff693f')+
+ path('M-15 45L0 109L16 45',gold)+path('M-31 -12Q-82 5 -69 78L0 44L69 78Q82 5 31 -12','#ed4260')+
+ path('M0 -127Q-67 -67 -33 54H33Q67 -67 0 -127',cream)+path('M0 -127Q-22 -106 -32 -73H32Q20 -110 0 -127','#f64a52')+
+ dot(0,-23,28,ink)+dot(0,-23,21,'#3acadc')+dot(-7,-30,6,'white')+line('M-33 40H33','#ef5352',9)+'</g>'
+ const fox=sky+hills+repeat(6,i=>{let x=[0,30,78,324,375,405][i];return dot(x,150,27,'#1d6658',96-i%3*15)})+
+ path('M210 258Q339 287 349 138Q279 149 210 258','#e45624')+path('M349 138Q317 141 293 165L321 204Q350 171 349 138',cream)+
+ dot(197,219,70,'#ef6a27',60)+dot(197,231,38,cream,46)+
+ path('M81 142L105 36L161 79Q193 66 231 79L291 36L317 142Q200 262 81 142','#f57427')+
+ path('M103 104L114 60L144 86ZM250 86L282 59L290 106Z','#99382d')+
+ path('M81 142Q160 121 199 177Q232 125 317 142Q197 264 81 142',cream)+eye(151,126)+eye(247,126)+dot(199,172,12,ink,8)+
+ dot(157,268,21,ink,12)+dot(237,268,21,ink,12)+flowers
+ function svg(bg,art){
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2400" viewBox="0 0 400 300"><rect width="400" height="300" fill="'+bg+'"/>'+art+'</svg>')
+ }
+ return {Lake:null,Train:svg('#8bdaeb',train),Dinosaur:svg('#a2e5ea',dino),Whale:svg('#4ac7cd',whale),Rocket:svg('#24265a',space),Fox:svg('#ffdeb1',fox)}
+}
+function markPicture(selected){
+ for(const button of $('gallery').children)button.setAttribute('aria-pressed',button===selected)
+}
+function setupGallery(){
+ const thumb=document.createElement('canvas')
+ thumb.width=240;thumb.height=180
+ thumb.getContext('2d').drawImage(source,0,0,240,180)
+ for(const [name,url] of Object.entries(illustrations())){
+  const button=document.createElement('button'),img=new Image()
+  img.alt='';img.src=url||thumb.toDataURL()
+  button.append(img,name)
+  button.onclick=async()=>{
+   const t=++ticket
+   try{
+    if(url)await img.decode()
+    if(t!==ticket)return
+    source.close?.();source=url?img:sample()
+    markPicture(button);$('error').textContent='';render()
+   }catch{if(t===ticket)$('error').textContent='Could not open this picture. Try another one.'}
+  }
+  $('gallery').append(button)
+ }
+ markPicture($('gallery').firstChild)
+}
+
+let layout
+function planPrint(ratio){
+ const [long,short]=paper==='A4'?[297,210]:[279.4,215.9]
+ const grids=sheets===4?[2,1,4]:sheets===2?[1,2]:[1]
+ // Choose the paper orientation that yields the largest uncut image.
+ const options=grids.flatMap(nx=>[true,false].map(landscape=>{
+  const ny=sheets/nx
+  const pw=(landscape?long:short)-24,ph=(landscape?short:long)-24
+  const w=Math.min(nx*pw,ny*(ph-(sheets>1?10:0))*ratio)
+  return {nx,ny,pw,ph,w,h:w/ratio,landscape}
+ }))
+ layout=options.sort((a,b)=>b.w-a.w)[0]
+ const {w,h,landscape,nx,ny}=layout
+ $('page').textContent='@page{size:'+paper+(landscape?' landscape':' portrait')+';margin:12mm}'
+ $('size').textContent='Finished size · '+(w/10).toFixed(1)+' × '+(h/10).toFixed(1)+' cm'
+ $('assembly').textContent=sheets===1?'':nx+' across × '+ny+' down. Trim the margins, then tape the backs together before cutting.'
+ $('assembly').hidden=sheets===1
+ $('print').lastChild.textContent='Print puzzle · '+(sheets+Number($('reference').checked))+(sheets===1&&!$('reference').checked?' page':' pages')
+ return layout
+}
+function preparePages(){
+ const {nx,ny,w,h,pw,ph}=layout
+ const sheet=$('sheet'),cut=$('cut')
+ sheet.replaceChildren()
+ function page(canvas,width,height,caption){
+  const div=document.createElement('div')
+  if(caption){
+   const label=document.createElement('div')
+   label.textContent=caption
+   div.append(label)
+  }
+  canvas.style.width=width+'mm';canvas.style.height=height+'mm'
+  div.append(canvas);sheet.append(div)
+ }
+ if(sheets===1)page(cut,w,h)
+ else{
+  // Rasterize once and crop at exact pixel boundaries to keep shared edges aligned.
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+   const tile=document.createElement('canvas')
+   tile.width=cut.width/nx;tile.height=cut.height/ny
+   const pixels=cut.getContext('2d').getImageData(x*tile.width,y*tile.height,tile.width,tile.height)
+   tile.getContext('2d').putImageData(pixels,0,0)
+   const where=nx===4?'Column '+(x+1):ny===4?'Row '+(y+1):(ny>1?(y?'Bottom ':'Top '):'')+(nx>1?(x?'right':'left'):'')
+   page(tile,w/nx,h/ny,'Sheet '+(1+x+y*nx)+' of '+sheets+'  /  '+where+'  ·  Trim to picture edges and tape on the back.')
+  }
+ }
+ if($('reference').checked){
+  const scale=Math.min(pw/w,ph/h)
+  page($('ref'),w*scale,h*scale)
+ }
+}
+function clearPages(){
+ $('originals').append($('cut'),$('ref'))
+ $('sheet').replaceChildren()
+}
+window.addEventListener('beforeprint',()=>{clearPages();preparePages()})
+window.addEventListener('afterprint',clearPages)
+
+let source=sample(),sheets=1,pieces=48,style="Classic",paper='A4',ticket=0
 function choices(id,values,value,change){
  for(let v of values){
- const btn=document.createElement('button');btn.textContent=v+(typeof v==='number'?' pieces':'');btn.setAttribute('aria-pressed',v===value)
+ const btn=document.createElement('button');btn.textContent=v+(id==='pieces'?' pieces':id==='sheets'?(v===1?' sheet':' sheets'):'');btn.setAttribute('aria-pressed',v===value)
  btn.onclick=()=>{for(let b of $(id).children)b.setAttribute('aria-pressed',b===btn);change(v);render()}
  $(id).append(btn)}
 }
 choices('pieces',[12,24,36,48,60,100],pieces,v=>pieces=v)
+choices('sheets',[1,2,4],sheets,v=>sheets=v)
 choices('paper',['A4','Letter'],paper,v=>paper=v)
 const styles={
  Classic:['M3 3h7a3 3 0 1 0 4 0h7v7a3 3 0 1 1 0 4v7h-7a3 3 0 1 0-4 0H3v-7a3 3 0 1 1 0-4Z','Interlocking tabs for a traditional puzzle.'],
@@ -95,10 +259,8 @@ for(const btn of $('styles').children){
  btn.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icon+'"/></svg>')
 }
 function render(){
- const ratio=source.width/source.height,wide=ratio>=1
- let [pw,ph]=paper==='A4'?[297,210]:[279.4,215.9]
- if(!wide)[pw,ph]=[ph,pw]
- const w=Math.min(pw-24,(ph-24)*ratio),h=w/ratio
+ const ratio=source.naturalWidth?source.naturalWidth/source.naturalHeight:source.width/source.height
+ const {w,h,nx,ny}=planPrint(ratio)
  const cells=style==='Triangle'?pieces/2:pieces
  $('hint').textContent=styles[style][1]
  let cols=1,rows=cells,best=Infinity
@@ -106,14 +268,17 @@ function render(){
  const score=Math.abs(Math.log(ratio*cells/n/n))
  if(score<best-1e-6){cols=n;rows=cells/n;best=score}}
  $('count').textContent=pieces+' pieces · '+(style==='Triangle'?'Triangle':cols+' × '+rows)
- $('size').textContent=(wide?'Landscape':'Portrait')+' · '+(w/10).toFixed(1)+' × '+(h/10).toFixed(1)+' cm'
- $('page').textContent='@page{size:'+paper+(wide?' landscape':' portrait')+';margin:12mm} @media print{#sheet canvas{display:block;width:'+w+'mm;height:'+h+'mm;margin:auto}#sheet #ref{'+($('reference').checked?'break-before:page':'display:none')+'}}'
  const cut=$('cut'),ref=$('ref')
- cut.width=ref.width=Math.round(w*12);cut.height=ref.height=Math.round(h*12)
+ const density=Math.min(12,4096/Math.max(w,h),Math.sqrt(12500000/(w*h)))
+ cut.width=nx*Math.round(w*density/nx);cut.height=ny*Math.round(h*density/ny)
  const ctx=cut.getContext('2d')
  ctx.fillStyle='white';ctx.fillRect(0,0,cut.width,cut.height)
  ctx.drawImage(source,0,0,cut.width,cut.height)
- ref.getContext('2d').drawImage(cut,0,0)
+ if($('reference').checked){
+  const scale=Math.min(1,3000/Math.max(cut.width,cut.height))
+  ref.width=Math.round(cut.width*scale);ref.height=Math.round(cut.height*scale)
+  ref.getContext('2d').drawImage(cut,0,0,ref.width,ref.height)
+ }else ref.width=0
  const dx=cut.width/cols,dy=cut.height/rows,u=Math.min(dx,dy)
  let id=0
  function edge(x,y,a,b){
@@ -162,8 +327,8 @@ function render(){
   }
  }
  ctx.rect(1,1,cut.width-2,cut.height-2)
- ctx.strokeStyle='#ffffffde';ctx.lineWidth=8;ctx.stroke()
- ctx.strokeStyle='#152c35';ctx.lineWidth=4.5;ctx.stroke()
+ ctx.strokeStyle='#ffffffde';ctx.lineWidth=density*2/3;ctx.stroke()
+ ctx.strokeStyle='#152c35';ctx.lineWidth=density*.375;ctx.stroke()
  refreshPreview()
 }
 function refreshPreview(){
@@ -186,7 +351,7 @@ async function loadFile(file){
  const next=await createImageBitmap(file)
  if(t!==ticket){next.close();return}
  if(Math.max(next.width,next.height)>10*Math.min(next.width,next.height)){next.close();$('error').textContent='Crop your photo so the longer side is at most 10 times the shorter side.';return}
- source.close?.();source=next;render()
+ source.close?.();source=next;markPicture(null);render()
  }catch{$('error').textContent='Could not open this image. Choose a valid JPG, PNG or WebP file.'}
 }
 $('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''}
@@ -201,6 +366,7 @@ $('save').onclick=()=>$('cut').toBlob(blob=>{const a=document.createElement('a')
 $('zoom').onclick=()=>$('stage').requestFullscreen()
 $('exit').onclick=()=>document.exitFullscreen()
 if(!document.fullscreenEnabled)$('zoom').hidden=true
+setupGallery()
 render()
 new ResizeObserver(refreshPreview).observe($('stage'))
 </script></body></html>
