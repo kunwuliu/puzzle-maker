@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拼图工坊 · 制作可打印的拼图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193d39;background:#f5f7f3;font:15px/1.55 "Microsoft YaHei",system-ui,sans-serif}header{background:white;border-bottom:1px solid #e1e8e2}.wrap{width:min(1180px,92%);margin:auto}.bar,.row,button,label,.actions{display:flex;align-items:center}.bar,.row{justify-content:space-between}.bar{height:76px}.brand{display:flex;gap:11px;align-items:center;font-size:22px;font-weight:800}.logo{display:grid;place-items:center;width:40px;height:40px;background:#087768;color:white;border-radius:13px;transform:rotate(-6deg)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:27px;height:27px}button,label{font:inherit;color:inherit;justify-content:center;gap:8px;cursor:pointer;background:white;border:1px solid #dae3df;border-radius:10px;min-height:44px;font-weight:600;transition:background .15s}button:hover,label:hover{background:#edf8f3;border-color:#61aa98}button:focus-visible,label:focus-within{outline:3px solid #e6a341;outline-offset:2px}.plain{background:transparent;border:0;font-size:14px;padding:7px 10px;min-height:36px}.intro{margin:36px 0 26px}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:1px}p,small,.muted{color:#647973}.intro p{margin-top:6px}main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;padding-bottom:38px}section,aside,dialog{background:white;border:1px solid #dfe7e1;border-radius:20px;box-shadow:0 5px 16px #153d2a06;padding:24px}section{display:flex;flex-direction:column;min-width:0}h2{font-size:18px}section .row{margin-bottom:18px}.actions{gap:6px}.stage{background:#f1f5f1;border-radius:12px;position:relative;flex:1;display:grid;place-items:center;min-height:360px;overflow:hidden}.stage canvas{position:absolute;max-width:94%;max-height:92%;box-shadow:0 3px 12px #14362f26}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;color:#617770}.badge{background:#e2f4ed;color:#087361;padding:4px 12px;border-radius:20px;font-weight:bold}aside{display:flex;flex-direction:column;gap:22px}h3{font-size:15px;margin:0 0 11px}.drop{flex-direction:column;gap:4px;border:1.5px dashed #78b8a9;background:#f4fbf8;color:#067869;padding:17px 4px;position:relative}.drop svg{width:27px;height:27px}.drop small{font-size:12px;font-weight:400}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drag{outline:4px solid #42b699;outline-offset:-5px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.grid button{font-size:15px}.paper{grid-template-columns:1fr 1fr}.grid [aria-pressed=true]{background:#e6f6f0;color:#007562;border:1.7px solid #078472;box-shadow:inset 0 0 0 .5px #078472}.print{background:#087969;color:white;border:none;min-height:51px;font-size:17px;width:100%}.print:hover{background:#005c51}.bottom{margin-top:auto}.note{text-align:center;font-size:12px;margin-top:10px;color:#758882}.line{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}.line input{accent-color:#087969;width:17px;height:17px;margin:0}.line label{border:none;min-height:22px;font-weight:400}.line label:hover{background:none}dialog{width:min(440px,92vw);color:inherit}dialog::backdrop{background:#15342e66}li{margin:14px 0}ol{padding-left:22px}#error{color:#bd3920;font-size:13px}#sheet{display:none}.stage:fullscreen{border-radius:0}.stage:fullscreen canvas{max-height:96%}#exit{display:none;position:absolute;right:12px;top:12px}.stage:fullscreen #exit{display:flex}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{min-height:0;aspect-ratio:1.4}.intro{margin:22px 0}h1{font-size:26px}section,aside{padding:16px}.bar{height:64px}.plain{padding:5px;font-size:13px}.wrap{width:94%}.foot{font-size:12px}.brand{font-size:19px}main{gap:16px}.intro p{font-size:14px}}
+@media print{body>header,body>.wrap,dialog{display:none!important}html,body{margin:0;background:white}#sheet{display:block;margin:auto;break-inside:avoid;print-color-adjust:exact}}
+</style><style id="page"></style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="logo" data-i="piece"></span>拼图工坊</div><button class="plain" id="help" data-i="help">打印指南</button></div></header>
+<div class="wrap"><div class="intro"><h1>制作你的专属拼图</h1><p>上传喜欢的图片，选择拼图片数，打印后沿线剪开就能玩。</p></div>
+<main><section><div class="row"><h2>拼图预览</h2><div class="actions"><button class="plain" id="save" data-i="download">下载 PNG</button><button class="plain" id="zoom" aria-label="全屏预览" title="全屏预览" data-i="zoom"></button></div></div>
+<div class="stage" id="stage"><canvas id="preview" aria-label="拼图效果图"></canvas><button id="exit">退出全屏</button></div>
+<div class="foot"><span class="badge" id="count"></span><span id="size"></span></div></section>
+<aside><div><h3>选择图片</h3><label class="drop" data-i="upload"><input type="file" id="file" accept="image/png,image/jpeg,image/webp"><span>点击上传或拖入图片</span><small>支持 JPG、PNG、WebP</small></label><div id="error" role="alert"></div></div>
+<div><h3>拼图片数</h3><div class="grid" id="pieces"></div></div>
+<div><h3>打印纸张</h3><div class="grid paper" id="paper"></div></div>
+<div class="line"><label><input type="checkbox" id="reference">附加一页原图作参考</label></div>
+<div class="bottom"><button class="print" id="print" data-i="print">打印拼图</button><p class="note">可在打印窗口中选择「另存为 PDF」</p></div></aside></main></div>
+<dialog id="guide"><div class="row"><h2>打印指南</h2><button class="plain" id="close" aria-label="关闭">✕</button></div><ol><li>上传图片并选择片数。图片只在本机处理，不会上传到服务器。</li><li>选择与打印机一致的纸张。页面方向会随图片自动调整。</li><li>点击「打印拼图」，选择实际大小或 100%，关闭页眉和页脚，检查预览后打印。也可以另存为 PDF。</li><li>将成品贴在硬纸板上，沿外框和拼图线剪开。</li></ol></dialog>
+<div id="sheet"><canvas id="cut"></canvas><canvas id="ref"></canvas></div>
+<script>
+const $=id=>document.getElementById(id)
+const icons={piece:'M9 4H4v6a2.7 2.7 0 1 1 0 5v5h6a2.7 2.7 0 1 1 5 0h5v-6a2.7 2.7 0 1 0 0-5V4h-6a2.7 2.7 0 1 0-5 0Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.01',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',upload:'M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5',zoom:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 11h1'}
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>'))
+function sample(){
+ const c=document.createElement('canvas');c.width=3200;c.height=2400
+ const ctx=c.getContext('2d');ctx.scale(2,2)
+ let seed=88;const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ function path(color,p){ctx.fillStyle=color;ctx.fill(new Path2D(p))}
+ function oval(color,x,y,a,b=a){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,7);ctx.fill()}
+ function grad(y,h,a,b){let g=ctx.createLinearGradient(0,y,0,h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+ const white='#fff9dc'
+ ctx.fillStyle=grad(0,700,'#55bdde','#ffefc6');ctx.fillRect(0,0,1600,1200)
+ oval('#ffdf79',1180,215,124);oval('#fff0a6',1180,215,109)
+ for(let [x,y,z] of [[0,224,1.3],[736,145,.6],[1340,310,.95],[263,326,.7]]){ctx.save();ctx.translate(x,y);ctx.scale(z,z);path(white,'M-120 0Q-80 -40 0 -38C35 -125 121 -117 153 -62Q220 -74 254 -25L367 0Z');ctx.restore()}
+ path('#79afbd','M0 513L357 266L519 412L735 181L1038 421L1352 266L1600 464V763H0Z')
+ path('#427a99','M0 520L357 266L288 414L329 403L183 576L735 181L634 390L747 340L501 623L1352 266L1193 493L1600 405V760H0Z')
+ path('#fff8e7','M190 382L357 266L492 389L358 339L302 393L313 344ZM481 388L735 181L972 369L800 292L818 332L733 283L634 390L646 333ZM1172 354L1352 266L1478 369L1362 317L1300 371L1314 321Z')
+ path('#2e8e87','M0 400Q352 422 703 635Q1112 548 1600 346V762H0Z')
+ ctx.fillStyle=grad(630,1120,'#96e1d0','#1597a3');ctx.fillRect(0,630,1600,570)
+ for(let i=0;i<320;i++)oval(i%3?'#ffffff4d':'#078e9e47',rand()*1600,640+rand()*460,5+rand()*50,1+rand()*2)
+ function pine(x,y,h,color){ctx.save();ctx.translate(x,y);ctx.scale(h/100,h/100);path(color,'M-2 0V-14L-24 -11L-12 -34L-20 -31L-9 -56L-15 -52L0 -100L15 -52L9 -56L20 -31L12 -34L24 -11L2 -14V0Z');ctx.restore()}
+ for(let i=0;i<490;i++){let x=rand()*1600,y=645+Math.abs(x-740)*.14;pine(x,y,28+rand()*53+Math.abs(x-740)*.17,'#196966')}
+ path('#156562','M0 579Q300 707 777 642Q476 694 0 779ZM1600 579Q1202 688 730 642Q1145 738 1600 820Z')
+ path('#94be4c','M0 667Q405 681 649 781L0 898Z')
+ for(let i=0;i<24;i++)pine(rand()*338,755,120+rand()*228,'#155553')
+ path('#a44a31','M311 640L421 524L565 542L635 646L635 745L311 738Z')
+ path('#ffbc62','M311 640L421 524L497 642V738H311Z')
+ path('#78392a','M530 566V506H562V590Z')
+ path('#e55430','M421 510L570 527L664 653L501 641Z')
+ path('#613631','M277 653L421 508L520 652H492L419 545L306 658Z')
+ path('#533c38','M386 738V658H428V738ZM326 666H362V699H326ZM529 665H559V697H529ZM586 665H616V697H586Z')
+ oval('#533c38',412,607,15)
+ path('#f7dd78','M0 750Q380 702 697 795L0 868Z')
+ path('#72a539','M0 749Q402 727 673 792L0 843Z')
+ path('#fff8db','M894 850L995 692V850ZM1008 739L1071 850H1008Z');path('#a44229','M875 859H1091L1060 890H917Z')
+ path('#89b945','M1600 729Q1312 772 1103 1029L1600 1179Z')
+ for(let i=0;i<19;i++){let x=1200+rand()*410;pine(x,990-(x-1200)*.3,180+rand()*338,'#124e48')}
+ path('#bad857','M0 874Q510 890 985 1090L1600 913V1200H0Z')
+ path('#499649','M0 940Q463 1235 1600 903V1200H0Z')
+ pine(86,1029,754,'#103f41');pine(208,1020,445,'#14534a');pine(1497,1045,818,'#103f41')
+ for(let i=0;i<790;i++){let x=rand()*1600,y=941+rand()*323;if(y<940+150*Math.sin(x/510))continue
+ let a=rand()*13+3;oval('#29764c',x,y,a*.25,a*2)
+ if(i%3===0){let color=['#fff9dc','#ffba29','#ff7045'][i%5%3];for(let j=0;j<5;j++)oval(color,x+a*Math.cos(j*1.257),y+a*Math.sin(j*1.257),a*.76);oval('#ffb634',x,y,a*.57)}}
+ return c
+}
+let source=sample(),pieces=48,paper='A4',ticket=0
+function choices(id,values,value,change){
+ for(let v of values){
+ const btn=document.createElement('button');btn.textContent=v+(typeof v==='number'?' 片':'');btn.setAttribute('aria-pressed',v===value)
+ btn.onclick=()=>{for(let b of $(id).children)b.setAttribute('aria-pressed',b===btn);change(v);render()}
+ $(id).append(btn)}
+}
+choices('pieces',[12,24,36,48,60,100],pieces,v=>pieces=v)
+choices('paper',['A4','Letter'],paper,v=>paper=v)
+function render(){
+ const ratio=source.width/source.height,wide=ratio>=1
+ let [pw,ph]=paper==='A4'?[297,210]:[279.4,215.9]
+ if(!wide)[pw,ph]=[ph,pw]
+ const w=Math.min(pw-24,(ph-24)*ratio),h=w/ratio
+ let cols=1,rows=pieces,best=Infinity
+ for(let n=2;n<=pieces;n++){if(pieces%n)continue
+ const score=Math.abs(Math.log(ratio*pieces/n/n))
+ if(score<best-1e-6){cols=n;rows=pieces/n;best=score}}
+ $('count').textContent=pieces+' 片 · '+cols+' × '+rows
+ $('size').textContent=(wide?'横向':'纵向')+' · '+(w/10).toFixed(1)+' × '+(h/10).toFixed(1)+' 厘米'
+ $('page').textContent='@page{size:'+paper+(wide?' landscape':' portrait')+';margin:12mm} @media print{#sheet canvas{display:block;width:'+w+'mm;height:'+h+'mm;margin:auto}#sheet #ref{'+($('reference').checked?'break-before:page':'display:none')+'}}'
+ const cut=$('cut'),ref=$('ref')
+ cut.width=ref.width=Math.round(w*12);cut.height=ref.height=Math.round(h*12)
+ const ctx=cut.getContext('2d')
+ ctx.fillStyle='white';ctx.fillRect(0,0,cut.width,cut.height)
+ ctx.drawImage(source,0,0,cut.width,cut.height)
+ ref.getContext('2d').drawImage(cut,0,0)
+ const dx=cut.width/cols,dy=cut.height/rows,u=Math.min(dx,dy)
+ let id=0
+ function edge(x,y,a,b){
+ const length=a?dx:dy,mid=length*(.43+(id*17%15)*.01),h=(.19+id%4*.01)*u*(Math.sin(++id*43)>0?1:-1)
+ const p=(q,v=0)=>[x+a*q-b*v,y+b*q+a*v]
+ ctx.moveTo(x,y);ctx.lineTo(...p(mid-.14*u))
+ ctx.bezierCurveTo(...p(mid+.03*u),...p(mid-.23*u,h),...p(mid,h))
+ ctx.bezierCurveTo(...p(mid+.23*u,h),...p(mid-.03*u),...p(mid+.14*u))
+ ctx.lineTo(...p(length))
+ }
+ ctx.beginPath()
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){if(i)edge(i*dx,j*dy,0,1);if(j)edge(i*dx,j*dy,1,0)}
+ ctx.rect(1,1,cut.width-2,cut.height-2)
+ ctx.strokeStyle='#ffffffde';ctx.lineWidth=8;ctx.stroke()
+ ctx.strokeStyle='#152c35';ctx.lineWidth=4.5;ctx.stroke()
+ refreshPreview()
+}
+function refreshPreview(){
+ const canvas=$('preview'),cut=$('cut'),stage=$('stage')
+ const scale=Math.min(stage.clientWidth*.94/cut.width,stage.clientHeight*.92/cut.height)
+ const w=Math.floor(cut.width*scale),h=Math.floor(cut.height*scale)
+ if(!w||!h)return
+ canvas.style.width=w+'px';canvas.style.height=h+'px'
+ canvas.width=Math.round(w*devicePixelRatio);canvas.height=Math.round(h*devicePixelRatio)
+ const ctx=canvas.getContext('2d')
+ ctx.imageSmoothingQuality='high'
+ ctx.drawImage(cut,0,0,canvas.width,canvas.height)
+}
+async function loadFile(file){
+ if(!file)return
+ const t=++ticket
+ $('error').textContent=''
+ try{
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
+ const next=await createImageBitmap(file)
+ if(t!==ticket){next.close();return}
+ if(Math.max(next.width,next.height)>10*Math.min(next.width,next.height)){next.close();$('error').textContent='图片过长，请先裁剪到 10:1 以内。';return}
+ source.close?.();source=next;render()
+ }catch{$('error').textContent='无法读取图片，请选择有效的 JPG、PNG 或 WebP 文件。'}
+}
+$('file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''}
+window.ondragover=e=>{e.preventDefault();document.querySelector('.drop').classList.add('drag')}
+window.ondragleave=()=>document.querySelector('.drop').classList.remove('drag')
+window.ondrop=e=>{e.preventDefault();window.ondragleave();loadFile(e.dataTransfer.files[0])}
+$('reference').onchange=render
+$('help').onclick=()=>$('guide').showModal()
+$('close').onclick=()=>$('guide').close()
+$('print').onclick=()=>window.print()
+$('save').onclick=()=>$('cut').toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='puzzle-'+pieces+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)})
+$('zoom').onclick=()=>$('stage').requestFullscreen()
+$('exit').onclick=()=>document.exitFullscreen()
+if(!document.fullscreenEnabled)$('zoom').hidden=true
+render()
+new ResizeObserver(refreshPreview).observe($('stage'))
+</script></body></html>

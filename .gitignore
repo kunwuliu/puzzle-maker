@@ -1,0 +1,6 @@
+.render/
+Thomas*.svg
+Thomas*.png
+Thomas*.pdf
+.DS_Store
+Thumbs.db
